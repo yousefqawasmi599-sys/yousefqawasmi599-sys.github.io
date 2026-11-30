@@ -21,7 +21,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none}
  background:linear-gradient(180deg,#fff 0%,#ffd2c4 35%,#ff3b22 60%,#9b0010 100%);-webkit-background-clip:text;color:transparent;
  filter:drop-shadow(0 3px 0 #2a0003) drop-shadow(0 0 18px rgba(255,50,20,.75));animation:flick 3s infinite}
 @keyframes flick{0%,100%{filter:drop-shadow(0 3px 0 #2a0003) drop-shadow(0 0 18px rgba(255,50,20,.75))}50%{filter:drop-shadow(0 3px 0 #2a0003) drop-shadow(0 0 28px rgba(255,90,30,.95))}}
-.chains{position:relative;width:min(46vh,380px);height:7vh;z-index:6;margin-bottom:-2.2vh}
+.chains{position:relative;width:min(46vh,380px);height:7vh;z-index:1;margin-bottom:-2.2vh}
 .chain{position:absolute;top:0;height:100%;width:14px;display:flex;flex-direction:column;align-items:center;transform-origin:top center}
 .chain:nth-child(1){left:30%;transform:rotate(10deg)}
 .chain:nth-child(2){right:30%;transform:rotate(-10deg)}
@@ -31,7 +31,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none}
 .chain b{background:linear-gradient(90deg,transparent 30%,rgba(255,255,255,.0))}
 .chain:after{content:"";width:20px;height:20px;margin-top:-6px;border-radius:50%;border:5px solid #9aa1a9;box-shadow:0 0 6px #000}
 .chain:before{content:"";position:absolute;top:-6px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e6eaee,#6c737b 60%,#2a2d31);box-shadow:0 0 6px #000}
-.wheelSlot{position:relative;width:min(52vh,430px);aspect-ratio:1;border-radius:50%;
+.wheelSlot{position:relative;z-index:3;width:min(52vh,430px);aspect-ratio:1;border-radius:50%;
  background:radial-gradient(circle,#1a0a0c 0 60%,#0b0506 61%);
  box-shadow:0 0 0 10px #2b0d0f,0 0 0 14px #c79a3a,0 0 60px rgba(255,40,20,.45),inset 0 0 40px #000;
  display:grid;place-items:center;color:#b88;font-size:14px}
@@ -41,6 +41,15 @@ canvas#fx{position:fixed;inset:0;pointer-events:none}
 #go:hover{transform:scale(1.06)}#go:disabled{filter:grayscale(.6);cursor:default}
 #res{height:7vh;margin-top:2vh;font:900 clamp(22px,4.5vh,40px) system-ui;color:#fff;text-shadow:0 0 20px #ff2a1a;opacity:0;transition:opacity .4s;z-index:4}
 #res.on{opacity:1;animation:pop .5s}@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+#gear{position:fixed;left:10px;bottom:10px;width:34px;height:34px;border:0;background:none;color:#fff;font-size:20px;opacity:.06;cursor:pointer;z-index:20;transition:opacity .3s}
+#gear:hover{opacity:.5}
+#pnl{position:fixed;left:14px;bottom:54px;width:270px;padding:16px;border-radius:16px;background:rgba(20,8,10,.95);border:1px solid #c79a3a;color:#fff;font:14px system-ui;z-index:21;display:none;box-shadow:0 10px 40px #000}
+#pnl.on{display:block}#pnl h4{margin-bottom:10px;color:#ffd27a}
+#pnl label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}
+#pnl input[type=text]{width:110px;padding:5px 8px;border-radius:8px;border:1px solid #555;background:#111;color:#fff}
+#pnl input[type=color]{width:42px;height:30px;border:0;background:none}
+#pnl select{padding:5px;border-radius:8px;background:#111;color:#fff;border:1px solid #555}
+#pnl button{margin-top:8px;width:100%;padding:8px;border:0;border-radius:10px;background:#c79a3a;color:#000;font-weight:800;cursor:pointer}
 </style></head><body>
 <div class="bg"></div><canvas id="fx"></canvas>
 <div class="stage">
@@ -49,6 +58,14 @@ canvas#fx{position:fixed;inset:0;pointer-events:none}
  <div class="chains"><div class="chain"></div><div class="chain"></div></div>
  <div class="wheelSlot"><div class="ptr"></div><canvas id="wh" width="860" height="860"></canvas><button id="go">لِف</button></div>
  <div id="res"></div>
+</div>
+<button id="gear" aria-label="settings">⚙</button>
+<div id="pnl"><h4>الإعدادات</h4>
+ <label>اللون 1 <span><input type="text" id="n1"> <input type="color" id="c1"></span></label>
+ <label>اللون 2 <span><input type="text" id="n2"> <input type="color" id="c2"></span></label>
+ <label>النتيجة <select id="mode"><option value="1">دايمًا اللون 1</option><option value="2">دايمًا اللون 2</option><option value="r">عشوائي</option></select></label>
+ <button id="sv">حفظ</button></div>
+<div>
 </div>
 <script>
 document.querySelectorAll('.chain').forEach(ch=>{for(let i=0;i<6;i++)ch.appendChild(document.createElement('b'))});
@@ -59,22 +76,29 @@ for(let i=0;i<90;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.
  p.a+=.02;x.fillStyle=`rgba(255,${80+Math.sin(p.a)*60|0},40,${.35+Math.sin(p.a)*.3})`;x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,7);x.fill()}
  requestAnimationFrame(f)})();
 
+let CFG={c1:'#e3172a',c2:'#262626',n1:'أحمر',n2:'أسود',e1:'🔴',e2:'⚫',mode:'1'};try{Object.assign(CFG,JSON.parse(localStorage.rlt||'{}'))}catch(e){}
+function shade(h,f){const n=parseInt(h.slice(1),16);let r=n>>16,g2=n>>8&255,b=n&255;return`rgb(${r*f|0},${g2*f|0},${b*f|0})`}
 const N=20,wc=document.getElementById('wh'),g=wc.getContext('2d'),R=430,seg=2*Math.PI/N;let rot=0,busy=false;
 function draw(){g.clearRect(0,0,860,860);g.save();g.translate(430,430);g.rotate(rot);
  for(let i=0;i<N;i++){const a=i*seg-Math.PI/2-seg/2,red=i%2==0;
-  const gr=g.createRadialGradient(0,0,60,0,0,R);gr.addColorStop(0,red?'#7a0010':'#000');gr.addColorStop(1,red?'#e3172a':'#262626');
+  const gr=g.createRadialGradient(0,0,60,0,0,R);const col=red?CFG.c1:CFG.c2;gr.addColorStop(0,shade(col,.45));gr.addColorStop(1,col);
   g.beginPath();g.moveTo(0,0);g.arc(0,0,R,a,a+seg);g.closePath();g.fillStyle=gr;g.fill();g.strokeStyle='#c79a3a';g.lineWidth=3;g.stroke();
-  g.save();g.rotate(a+seg/2);g.translate(R-55,0);g.rotate(Math.PI/2);g.fillStyle='#fff';g.font='bold 34px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,0,0);g.restore()}
+  }
  g.beginPath();g.arc(0,0,R-4,0,7);g.strokeStyle='#c79a3a';g.lineWidth=8;g.stroke();g.restore()}
 draw();
+const $=i=>document.getElementById(i);
+$('gear').onclick=()=>{['n1','n2','c1','c2','mode'].forEach(k=>$(k).value=CFG[k]);$('pnl').classList.toggle('on')};
+$('sv').onclick=()=>{['n1','n2','c1','c2','mode'].forEach(k=>CFG[k]=$(k).value);
+ const em=c=>{const n=parseInt(c.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return r>150&&g<100?'🔴':(r+g+b<150?'⚫':(g>r&&g>b?'🟢':(b>r?'🔵':(r>200&&g>150?'🟡':'⚪'))))};
+ CFG.e1=em(CFG.c1);CFG.e2=em(CFG.c2);try{localStorage.rlt=JSON.stringify(CFG)}catch(e){}draw();$('pnl').classList.remove('on')};
 let AC;function tick(){try{AC=AC||new AudioContext();const o=AC.createOscillator(),v=AC.createGain();o.frequency.value=1400;v.gain.setValueAtTime(.08,AC.currentTime);v.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.04);o.connect(v).connect(AC.destination);o.start();o.stop(AC.currentTime+.05)}catch(e){}}
 const go=document.getElementById('go'),res=document.getElementById('res');
 go.onclick=()=>{if(busy)return;busy=true;go.disabled=true;res.className='';
- const reds=[...Array(N).keys()].filter(i=>i%2==0),k=reds[Math.random()*reds.length|0];
+ const pick=CFG.mode==='r'?(Math.random()<.5?0:1):(CFG.mode==='2'?1:0);const pool=[...Array(N).keys()].filter(i=>i%2==pick),k=pool[Math.random()*pool.length|0];
  const jitter=(Math.random()-.5)*seg*.6,cur=((rot%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
  let target=-k*seg+jitter;target=((target%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
- const delta=(target-cur+2*Math.PI)%(2*Math.PI)+2*Math.PI*(6+Math.random()*2|0),start=rot,T=6500+Math.random()*1200,t0=performance.now();let last=Math.floor(start/seg);
+ const delta=(target-cur+2*Math.PI)%(2*Math.PI)+2*Math.PI*(10+Math.random()*3|0),start=rot,T=11000+Math.random()*2000,t0=performance.now();let last=Math.floor(start/seg);
  (function an(t){const p=Math.min(1,(t-t0)/T),e=1-Math.pow(1-p,4);rot=start+delta*e;draw();
   const s=Math.floor((rot+seg/2)/seg);if(s!==last){last=s;tick()}
-  if(p<1)requestAnimationFrame(an);else{busy=false;go.disabled=false;res.textContent='🔴 أحمر — '+(k+1);res.className='on'}})(t0)};
+  if(p<1)requestAnimationFrame(an);else{busy=false;go.disabled=false;res.textContent=(k%2==0?CFG.e1+' '+CFG.n1:CFG.e2+' '+CFG.n2);res.className='on'}})(t0)};
 </script></body></html>
