@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>يوسف القواسمي | أعمالي</title>
+<meta name="description" content="مشاريع يوسف القواسمي: أنظمة ذكاء اصطناعي، أنظمة إدارة، مواقع لزبائن حقيقيين، متاجر، وشاشات تفاعلية.">
+<meta property="og:title" content="يوسف القواسمي | أعمالي">
+<meta property="og:description" content="أنظمة، مواقع، ومنتجات بنيتها من الصفر.">
+<meta property="og:image" content="https://yousefqawasmi599-sys.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Syne:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and expensive: a private gallery of built work
+   IDEA an exhibition catalogue: each project hangs as a lit exhibit with a museum placard
+   PICTURE a wall of four live screens (real recordings) under gallery light, full width
+   COLOUR near-black wall #0c0b0a, ivory ink, Faheem gold #c9a24a as the only accent
+   TYPE Reem Kufi / Syne display + IBM Plex Sans Arabic text
+   LAYOUT laptop: name top-right, wall of screens across; phone: name, 2x2 wall, list */
+:root{--bg:#0c0b0a;--wall:#141210;--card:#181614;--ink:#f1ece2;--mute:#a59d90;--line:#2c2823;--gold:#c9a24a;--gold2:#e8cf8e;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px max(5vw,16px);background:rgba(12,11,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:700 20px "Reem Kufi",serif;text-decoration:none}
+.logo b{color:var(--gold)}
+nav .links{display:flex;gap:clamp(12px,2.5vw,28px);font-size:15px;color:var(--mute)}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:99px;background:var(--gold);color:#1a1408;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 15px "IBM Plex Sans Arabic",sans-serif;transition:transform .2s,background .2s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--gold)}
+.hero{position:relative;background:radial-gradient(70% 60% at 50% 0%,#221d14 0%,var(--bg) 70%)}
+.hero .in{display:grid;gap:clamp(20px,3vw,36px)}
+.who{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font:700 clamp(40px,6.4vw,84px)/1.05 "Reem Kufi",serif;margin:0;letter-spacing:-.01em}
+h1 small{display:block;font:600 clamp(18px,2vw,24px)/1.3 Syne,sans-serif;color:var(--gold);letter-spacing:.01em;margin-top:10px;direction:ltr;text-align:right}
+.lede{color:var(--mute);font-size:17px;margin:0 0 16px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.wall{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;height:clamp(300px,40vw,470px)}
+.scr{position:relative;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 0 0 6px #100e0c,0 18px 40px -20px #000}
+.scr:first-child{grid-row:span 2}
+.scr video{width:100%;height:100%;object-fit:cover;opacity:.92}
+.scr span{position:absolute;inset-inline-start:10px;bottom:10px;font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(12,11,10,.78);border:1px solid var(--line)}
+.lamp{position:absolute;inset:-40px 0 auto;height:140px;background:radial-gradient(50% 100% at 50% 0,rgba(232,207,142,.18),transparent 70%);pointer-events:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:4px}
+.fact{border-top:1px solid var(--line);padding-top:12px}
+.fact b{display:block;font:800 clamp(28px,3.4vw,40px)/1 Syne,sans-serif;color:var(--gold2)}
+.fact span{color:var(--mute);font-size:14px}
+h2{font:700 clamp(30px,3.6vw,46px)/1.1 "Reem Kufi",serif;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;min-height:44px}
+.chip.on,.chip:hover{color:#1a1408;background:var(--gold);border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.ex:hover{border-color:#5a4a28;transform:translateY(-3px)}
+.ex.big{grid-column:1/-1}
+.frame{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden}
+.ex.big .frame{aspect-ratio:21/9}
+.frame video{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;inset-inline-start:12px;font-size:13px;padding:4px 11px;border-radius:99px;background:rgba(12,11,10,.8);border:1px solid var(--line);color:var(--gold2)}
+.plac{padding:18px 20px 20px;display:grid;gap:8px;flex:1}
+.plac h3{margin:0;font:700 24px/1.2 "Reem Kufi",serif;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plac h3 em{font:600 14px Syne,sans-serif;color:var(--mute);font-style:normal;direction:ltr}
+.plac p{margin:0;color:#cfc7b9}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.stack i{font:500 13px/1 "IBM Plex Sans Arabic",sans-serif;font-style:normal;padding:6px 10px;border-radius:8px;background:#211e1a;color:var(--mute)}
+.go{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;padding-top:8px;font-weight:600;font-size:15px}
+.go a{text-decoration:none;color:var(--gold2);border-bottom:1px solid transparent}
+.go a:hover{border-color:var(--gold2)}
+.ex[hidden]{display:none}
+.nov{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:6px;background:radial-gradient(80% 90% at 50% 20%,#2a2215,#0c0b0a 70%)}
+.nov b{font:800 clamp(30px,4vw,48px)/1 Syne,sans-serif;color:var(--gold2);direction:ltr}
+.nov span{color:var(--mute)}
+.about{background:var(--wall);border-block:1px solid var(--line)}
+.about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sk{border:1px solid var(--line);border-radius:14px;padding:16px}
+.sk h4{margin:0 0 6px;font:700 17px "Reem Kufi",serif;color:var(--gold2)}
+.sk p{margin:0;color:var(--mute);font-size:15px}
+.contact .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.ways{display:grid;gap:10px}
+.way{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;transition:border-color .2s}
+.way:hover{border-color:var(--gold)}
+.way span{color:var(--mute);direction:ltr;white-space:nowrap}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line);text-align:center}
+@media(max-width:900px){.who,.about .in,.contact .in{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:1fr 1fr;grid-template-rows:none;height:auto}.scr{aspect-ratio:16/11}.scr:first-child{grid-row:auto;grid-column:1/-1;aspect-ratio:16/9}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.ex.big .frame{aspect-ratio:16/10}nav .links{display:none}.skills{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+ <a class="logo" href="#top">يوسف <b>القواسمي</b></a>
+ <div class="links"><a href="#work">الأعمال</a><a href="#about">عنّي</a><a href="#contact">تواصل</a></div>
+ <a class="btn" href="#contact">اشتغل معي</a>
+</nav>
+
+<header class="hero band" id="top">
+ <div class="lamp"></div>
+ <div class="in">
+  <div class="who">
+   <h1>بنيت أنظمة ومواقع بتشتغل فعلاً<small>Yousef Al Qawasmi · Software Engineer</small></h1>
+   <div>
+    <p class="lede">مهندس برمجيات وبتدرّب بالأمن السيبراني. بصمّم وببني من الصفر: موظف استقبال بالذكاء الاصطناعي، أنظمة للعيادات، شاشات بتشتغل بحركة الإيد، ومواقع لزبائن حقيقيين بالأردن.</p>
+    <div class="cta"><a class="btn" href="#work">شوف الأعمال</a><a class="btn ghost" href="#contact">احكي معي</a></div>
+   </div>
+  </div>
+  <div class="wall" aria-label="لقطات حقيقية من المشاريع">
+   <div class="scr"><video class="pv" muted loop playsinline preload="metadata" poster="../faheem/assets/v/hala.jpg"><source src="../faheem/assets/v/hala.mp4" type="video/mp4"></video><span>كوتش حلا</span></div>
+   <div class="scr"><video class="pv" muted loop playsinline preload="metadata" poster="../faheem/assets/v/lams.jpg"><source src="../faheem/assets/v/lams.mp4" type="video/mp4"></video><span>LAMS · لمس</span></div>
+   <div class="scr"><video class="pv" muted loop playsinline preload="metadata" poster="../faheem/assets/v/cf.jpg"><source src="../faheem/assets/v/cf.mp4" type="video/mp4"></video><span>ClinicFlow</span></div>
+   <div class="scr"><video class="pv" muted loop playsinline preload="metadata" poster="../faheem/assets/v/ys.jpg"><source src="../faheem/assets/v/ys.mp4" type="video/mp4"></video><span>Y Store</span></div>
+   <div class="scr"><video class="pv" muted loop playsinline preload="metadata" poster="../faheem/assets/v/nas.jpg"><source src="../faheem/assets/v/nas.mp4" type="video/mp4"></video><span>نسمات الطفولة</span></div>
+  </div>
+  <div class="facts">
+   <div class="fact"><b id="nProj">9</b><span>مشاريع منشورة</span></div>
+   <div class="fact"><b>2</b><span>مواقع لزبائن حقيقيين</span></div>
+   <div class="fact"><b>AI</b><span>ردود بالعربي واللهجات</span></div>
+   <div class="fact"><b>JO · AE</b><span>شغل بالأردن والإمارات</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="work">
+ <div class="in">
+  <h2>الأعمال</h2>
+  <p class="sub">كل مشروع معه فيديو حقيقي منه. كبس على الرابط وجرّبه بنفسك.</p>
+  <div class="chips" role="group" aria-label="تصنيف">
+   <button class="chip on" data-f="all">الكل</button>
+   <button class="chip" data-f="ai">ذكاء اصطناعي</button>
+   <button class="chip" data-f="sys">أنظمة</button>
+   <button class="chip" data-f="web">مواقع لزبائن</button>
+   <button class="chip" data-f="shop">متاجر</button>
+   <button class="chip" data-f="fun">تفاعلي</button>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="about band" id="about">
+ <div class="in">
+  <div>
+   <h2>عنّي</h2>
+   <p class="lede">أنا يوسف، طالب هندسة برمجيات بجامعة الحسين بن طلال، ومتدرّب SOC بالأمن السيبراني. بحب آخذ فكرة وأوصلها لمنتج حقيقي بينستخدم: من التصميم، للكود، للنشر.</p>
+   <p class="lede">أسست <b style="color:var(--gold2)">فهيم</b> عشان أساعد المحلات والعيادات يردوا على زباينهم أسرع، ويكون عندهم موقع ونظام مرتب.</p>
+  </div>
+  <div class="skills">
+   <div class="sk"><h4>ذكاء اصطناعي</h4><p>بوتات ردود بالعربي واللهجات، ربط واتساب وإنستغرام، Gemini.</p></div>
+   <div class="sk"><h4>أنظمة ولوحات</h4><p>Laravel وPHP وMySQL: حجوزات، ملفات، فواتير، تقارير.</p></div>
+   <div class="sk"><h4>مواقع وواجهات</h4><p>HTML وCSS وJavaScript، تصميم فخم وسريع عالموبايل.</p></div>
+   <div class="sk"><h4>أمن سيبراني</h4><p>تدريب SOC، شبكات Cisco، وAzure Fundamentals.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="contact band" id="contact">
+ <div class="in">
+  <div>
+   <h2>عندك فكرة أو بزنس؟</h2>
+   <p class="lede">احكيلي شو بدك، موقع أو نظام أو بوت ردود، وبرجعلك بفكرة واضحة وسعر.</p>
+  </div>
+  <div class="ways">
+   <a class="way" href="https://wa.me/971504200480" target="_blank" rel="noopener">واتساب الإمارات <span>+971 50 420 0480</span></a>
+   <a class="way" href="https://wa.me/962787299800" target="_blank" rel="noopener">واتساب الأردن <span>+962 78 729 9800</span></a>
+   <a class="way" href="https://www.linkedin.com/in/yousef-alqawasmi" target="_blank" rel="noopener">LinkedIn <span>yousef-alqawasmi</span></a>
+   <a class="way" href="https://github.com/yousefqawasmi599-sys" target="_blank" rel="noopener">GitHub <span>yousefqawasmi599-sys</span></a>
+  </div>
+ </div>
+</section>
+<footer>© 2026 يوسف القواسمي · <a href="https://faheem-assistant.vercel.app" target="_blank" rel="noopener">فهيم</a></footer>
+
+<script>
+{
+const V='../faheem/assets/v/';
+const P=[
+ {c:'ai',big:1,v:'fh',tag:'منتجي الخاص',t:'فهيم',e:'Faheem',d:'موظف استقبال بالذكاء الاصطناعي بيرد على زباين البزنس على الواتساب والإنستغرام 24 ساعة وبلهجتهم، وبيحجز ويحوّل لموظف. ومعه لوحة فيها المحادثات والحجوزات والزباين.',s:['Laravel','Gemini','Instagram API','Cloudflare'],l:[['جرّب فهيمة','https://faheem-assistant.vercel.app'],['إنستغرام','https://www.instagram.com/faheem.assistant/']]},
+ {c:'sys',v:'cf',tag:'نظام',t:'ClinicFlow',e:'Clinic system',d:'نظام إدارة عيادات: مواعيد، ملفات مرضى، فواتير، تذكير على الواتساب، وحجز أونلاين.',s:['PHP','MySQL','Dashboard'],l:[['الكود','https://github.com/yousefqawasmi599-sys/clinicflow-showcase']]},
+ {c:'fun',v:'lams',tag:'شاشات تفاعلية',t:'LAMS · لمس',e:'Touchless screens',d:'شاشات للمحلات بتتحكم فيها بحركة الإيد قدام الكاميرا، بدون لمس.',s:['Computer Vision','JavaScript'],l:[['جرّبه','https://lams-motion.vercel.app/']]},
+ {c:'web',v:'hala',tag:'زبون حقيقي',t:'كوتش حلا القواسمي',e:'Nutrition coach',d:'موقع لمدربة تغذية: باقات وأسعار، نتائج مشتركات، رسائل وفويسات، وحجز عالواتساب.',s:['Web','Analytics','Vercel'],l:[['زور الموقع','https://coach-hala.vercel.app']]},
+ {c:'web',v:'nas',tag:'زبون حقيقي',t:'حضانة نسمات الطفولة',e:'Nursery',d:'موقع حضانة أطفال: الخدمات، الصور، ونموذج تواصل وتسجيل.',s:['Web','Mobile-first'],l:[['زور الموقع','https://yousefqawasmi599-sys.github.io/s/nasamat/']]},
+ {c:'shop',v:'ys',tag:'متجر',t:'Y Store',e:'3D store',d:'متجر إلكتروني بغرفة عرض ثلاثية الأبعاد بتتجول فيها بين المنتجات.',s:['Three.js','E-commerce'],l:[['جرّبه','https://y-store-omega.vercel.app/'],['الكود','https://github.com/yousefqawasmi599-sys/Y-STORE']]},
+ {c:'shop',v:'ts',tag:'متجر',t:'TechStore',e:'Electronics store',d:'متجر إلكترونيات: تصنيفات، سلة، وصفحات منتجات.',s:['E-commerce','JavaScript'],l:[['الكود','https://github.com/yousefqawasmi599-sys/TechStore']]},
+ {c:'fun',v:'rl',tag:'أداة بث مباشر',t:'روليت للستريمرز',e:'Stream wheel',d:'عجلة تفاعلية بهوية القناة، بلفّة واقعية وصوت، وبتشتغل على OBS برابط واحد.',s:['Canvas','Web Audio'],l:[['جرّبها','https://yousefqawasmi599-sys.github.io/roulette/']]},
+ {c:'sys',v:'',tag:'منصة',t:'ReplyFlow',e:'Messaging platform',d:'منصة ردود ومحادثات متعددة القنوات، وهي الأساس اللي انبنى عليه فهيم.',s:['Laravel','Queues','Webhooks'],l:[['الكود','https://github.com/yousefqawasmi599-sys/replyflow-showcase']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const vid=p=>!p.v?'<div class="nov"><b>'+esc(p.e)+'</b><span>'+esc(p.t)+'</span></div>':'<video class="pv" muted loop playsinline preload="none" poster="'+V+p.v+'.jpg"><source src="'+V+p.v+'.mp4" type="video/mp4"></video>';
+const g=document.getElementById('grid');
+g.innerHTML=P.map(p=>'<article class="ex'+(p.big?' big':'')+'" data-c="'+p.c+'"><div class="frame">'+vid(p)+'<span class="tag">'+esc(p.tag)+'</span></div><div class="plac"><h3>'+esc(p.t)+'<em>'+esc(p.e)+'</em></h3><p>'+esc(p.d)+'</p><div class="stack">'+p.s.map(x=>'<i>'+esc(x)+'</i>').join('')+'</div><div class="go">'+p.l.map(l=>'<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' ↖</a>').join('')+'</div></div></article>').join('');
+document.getElementById('nProj').textContent=P.length;
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;g.querySelectorAll('.ex').forEach(e=>e.hidden=!(f==='all'||e.dataset.c===f))});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
+document.querySelectorAll('video.pv').forEach(v=>io.observe(v));
+}
+</script>
+</body>
+</html>
