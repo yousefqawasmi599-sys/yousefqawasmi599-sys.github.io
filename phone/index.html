@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080c">
+<title>Yousef Phone</title>
+<meta name="description" content="تلفون يوسف القواسمي: كل تطبيق فيه موقع حقيقي بنيته.">
+<meta property="og:title" content="Yousef Phone · يوسف القواسمي">
+<meta property="og:description" content="افتح التلفون وجرّب كل المواقع والأنظمة اللي بنيتها.">
+<meta property="og:image" content="https://yousefqawasmi599-sys.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal device you get to hold
+   IDEA Yousef's own phone: each app on the home screen is a real site he built, opening live
+   PICTURE the phone itself, lock screen first, then the home screen grid
+   COLOUR night ground #07080c, ivory ink, one warm accent #e6b85c (Faheem gold), app icons in their own colours
+   TYPE Inter for the clock and system, IBM Plex Sans Arabic for words, JetBrains Mono for code
+   LAYOUT phone: the page IS the phone, full screen; laptop: phone centred on a live code backdrop with a short intro beside it */
+:root{--bg:#07080c;--ink:#f3efe6;--mute:#9aa0ab;--acc:#e6b85c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#code{position:fixed;inset:0;margin:0;padding:24px 4vw;font:13px/1.75 "JetBrains Mono",monospace;color:#2b3140;white-space:pre;overflow:hidden;direction:ltr;text-align:left;pointer-events:none}
+#code .k{color:#4a3f63}#code .s{color:#3c5a45}#code .c{color:#2a2f3a}#code .f{color:#5a4a28}
+.stage{position:relative;height:100%;display:grid;place-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4vw;padding:24px}
+.side{max-width:360px;justify-self:start}
+.side.l{justify-self:end;text-align:left;direction:ltr}
+.side h1{font:700 clamp(30px,3vw,44px)/1.1 "IBM Plex Sans Arabic",sans-serif;margin:0 0 10px}
+.side p{color:var(--mute);margin:0 0 14px}
+.side .hint{font:13px "JetBrains Mono",monospace;color:var(--acc)}
+.side ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font:14px "JetBrains Mono",monospace;color:var(--mute)}
+.side li b{color:var(--ink);font-weight:600}
+.phone{position:relative;width:min(390px,92vw);height:min(820px,calc(100svh - 48px));aspect-ratio:9/19;border-radius:54px;background:#000;padding:12px;box-shadow:0 0 0 2px #2a2d35,0 0 0 9px #111318,0 40px 90px -20px #000,0 0 120px -30px rgba(230,184,92,.25)}
+.scr{position:relative;width:100%;height:100%;border-radius:43px;overflow:hidden;background:#0b0d14}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:32px;border-radius:20px;background:#000;z-index:60}
+.bar{position:absolute;top:0;inset-inline:0;height:52px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0;font:600 15px Inter,sans-serif;z-index:55;direction:ltr;pointer-events:none}
+.bar i{font-style:normal;letter-spacing:1px;font-size:12px}
+.wall{position:absolute;inset:0;background:radial-gradient(120% 70% at 80% 0%,#3a2a12 0%,transparent 55%),radial-gradient(100% 60% at 0% 100%,#132235 0%,transparent 60%),linear-gradient(#0d1018,#07080c)}
+.wall svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+/* lock */
+#lock{position:absolute;inset:0;z-index:40;background:radial-gradient(120% 70% at 80% 0%,#4a3414 0%,transparent 55%),radial-gradient(100% 60% at 0% 100%,#132235 0%,transparent 60%),linear-gradient(#0d1018,#07080c);display:flex;flex-direction:column;align-items:center;padding-top:96px;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s;touch-action:none}
+#lock.off{transform:translateY(-100%);opacity:0;pointer-events:none}
+.date{font:500 17px "IBM Plex Sans Arabic",sans-serif;color:#e8e2d6}
+.clock{font:300 92px/1 Inter,sans-serif;letter-spacing:-3px;direction:ltr;margin-top:2px}
+.note{margin-top:auto;margin-bottom:22px;width:86%;padding:14px 16px;border-radius:22px;background:rgba(30,32,40,.62);backdrop-filter:blur(14px);display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center;text-align:right}
+.note .ic{width:38px;height:38px;border-radius:10px}
+.note b{display:block;font-size:14px}.note span{font-size:13px;color:#cfd3db}
+.swipe{margin-bottom:14px;font-size:14px;color:#d8d3c8;animation:up 2s ease-in-out infinite}
+@keyframes up{50%{transform:translateY(-6px);opacity:.6}}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#f3efe6;z-index:58;opacity:.85}
+/* home */
+#home{position:absolute;inset:0;padding:64px 18px 0;display:flex;flex-direction:column}
+.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:14px;border-radius:24px;background:rgba(28,30,38,.55);backdrop-filter:blur(12px);margin-bottom:22px}
+.who .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 18px Inter,sans-serif;background:linear-gradient(135deg,#e6b85c,#a0742a);color:#1b1306}
+.who b{display:block;font-size:16px}.who span{font-size:13px;color:#c9ccd3}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 10px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#eceae4;text-align:center;line-height:1.2}
+.ico{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px -6px #000;transition:transform .15s}
+.app:active .ico{transform:scale(.9)}
+.ico svg{width:30px;height:30px}
+.dots{display:flex;justify-content:center;gap:6px;margin:auto 0 12px}.dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.35}.dots i:first-child{opacity:.9}
+.dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px 12px;border-radius:30px;background:rgba(40,42,52,.45);backdrop-filter:blur(16px);margin-bottom:24px;justify-items:center}
+.dock .app>span:not(.ico){display:none}
+/* app window */
+#win{position:absolute;inset:0;z-index:50;background:#fff;transform:scale(.2);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.9,.25,1),opacity .3s;border-radius:43px;overflow:hidden}
+#win.on{transform:none;opacity:1;pointer-events:auto}
+#win iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+#win .native{position:absolute;inset:0;overflow:auto;padding:64px 20px 40px;background:#0b0d14;color:var(--ink)}
+.close{position:absolute;bottom:0;left:0;right:0;height:34px;z-index:5;display:flex;justify-content:center;align-items:flex-end;padding-bottom:8px}
+.close i{width:134px;height:5px;border-radius:3px;background:#111;opacity:.75;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.back{position:absolute;top:52px;inset-inline-start:12px;z-index:6;padding:6px 12px;border-radius:99px;background:rgba(10,10,14,.7);color:#fff;font-size:13px;backdrop-filter:blur(8px)}
+.load{position:absolute;inset:0;display:grid;place-items:center;background:#0b0d14;z-index:3;transition:opacity .3s}
+.load.done{opacity:0;pointer-events:none}
+.load .ico{width:86px;height:86px;border-radius:22px}
+/* native apps */
+.native h2{font-size:26px;margin:4px 0 4px}.native .sub{color:var(--mute);margin:0 0 18px;font-size:14px}
+.card{background:#151824;border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.card b{display:block}.card span{color:var(--mute);font-size:14px}
+.call{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px;border-radius:18px;background:#151824;margin-bottom:10px;text-decoration:none;color:inherit}
+.call em{font-style:normal;direction:ltr;color:var(--mute);font-size:14px}
+.call .g{width:44px;height:44px;border-radius:50%;background:#25d366;display:grid;place-items:center}
+.term{font:13px/1.7 "JetBrains Mono",monospace;direction:ltr;text-align:left;background:#05060a;position:absolute;inset:0;padding:64px 16px 40px;overflow:auto;color:#c8e6c9}
+.term .p{color:var(--acc)}
+#to div{white-space:pre-wrap}
+.term input{background:none;border:0;outline:0;color:#fff;font:inherit;width:70%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips i{font-style:normal;font-size:12px;padding:5px 10px;border-radius:99px;background:#1c2030;color:#c9ccd3}
+@media(max-width:1100px){.side{display:none}.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){body{background:#000}.stage{padding:0}#code{display:none}.phone{width:100vw;height:100svh;border-radius:0;padding:0;box-shadow:none;aspect-ratio:auto}.scr{border-radius:0}.island,.homebar.f{display:none}#win{border-radius:0}.bar{padding-top:env(safe-area-inset-top,6px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<pre id="code" aria-hidden="true"></pre>
+<div class="stage">
+ <div class="side">
+  <h1>هاد تلفوني.<br>كل تطبيق فيه شغل حقيقي.</h1>
+  <p>اسحب الشاشة لفوق، وافتح أي تطبيق. المواقع اللي جوّا شغّالة فعلاً، مش صور.</p>
+  <p class="hint">→ swipe up · tap an app</p>
+ </div>
+ <div class="phone" id="phone">
+  <div class="scr" id="scr">
+   <div class="wall"><svg viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice" id="wsvg"></svg></div>
+   <div class="island"></div>
+   <div class="bar"><span id="t1">9:41</span><i>●●●● 5G ▮</i></div>
+   <div id="home">
+    <div class="who"><div class="av">YQ</div><div><b>يوسف القواسمي</b><span>Software Engineer · Cybersecurity</span></div></div>
+    <div class="grid" id="grid"></div>
+    <div class="dots"><i></i><i></i></div>
+    <div class="dock" id="dock"></div>
+   </div>
+   <div id="lock">
+    <div class="date" id="date"></div>
+    <div class="clock" id="clock">9:41</div>
+    <div class="note"><div class="ic" style="background:linear-gradient(135deg,#e6b85c,#8a6020)"></div><div><b>فهيمة</b><span>زبون بعتلك رسالة الساعة 3 الفجر… وأنا رديت عليه 😉</span></div></div>
+    <div class="swipe">اسحب لفوق للفتح ⌃</div>
+   </div>
+   <div id="win" aria-hidden="true"></div>
+   <div class="homebar f"></div>
+  </div>
+ </div>
+ <div class="side l">
+  <ul>
+   <li><b>$ whoami</b></li>
+   <li>yousef_qawasmi</li>
+   <li><b>$ ls ~/apps</b></li>
+   <li id="lsout"></li>
+   <li><b>$ status</b></li>
+   <li>open for work · JO 🇯🇴 · AE 🇦🇪</li>
+  </ul>
+ </div>
+</div>
+<script>
+{
+const B='https://yousefqawasmi599-sys.github.io';
+const G=(a,b)=>`linear-gradient(145deg,${a},${b})`;
+const ic={
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="#1b1306" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>',
+ leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg>',
+ kid:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ hand:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v6M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 6-6 6-2.5 0-4-1-5.5-3L4 14a1.5 1.5 0 0 1 2.5-1.5L8 14"/></svg>',
+ y:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 4l6 8 6-8M12 12v8"/></svg>',
+ wheel:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/></svg>',
+ bag:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>',
+ flow:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6 8-6s6.5 1.5 8 6"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg>',
+ term:'<svg viewBox="0 0 24 24" fill="none" stroke="#7CFC9A" stroke-width="2.4" stroke-linecap="round"><path d="M5 7l5 5-5 5M12 17h7"/></svg>',
+ gh:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>'
+};
+const A=[
+ {n:'فهيم',k:'faheem',bg:G('#f3d28a','#b8862f'),i:ic.chat,url:'https://faheem-assistant.vercel.app/'},
+ {n:'كوتش حلا',k:'hala',bg:G('#f7a8c2','#b5476c'),i:ic.leaf,url:'https://coach-hala.vercel.app/'},
+ {n:'نسمات',k:'nas',bg:G('#7cc8ff','#2a6fd6'),i:ic.kid,url:B+'/s/nasamat/'},
+ {n:'ClinicFlow',k:'cf',bg:G('#4fd1a5','#127a5c'),i:ic.plus,video:'cf',about:'نظام إدارة عيادات: مواعيد، ملفات مرضى، فواتير، وتذكير على الواتساب.',code:'https://github.com/yousefqawasmi599-sys/clinicflow-showcase'},
+ {n:'LAMS',k:'lams',bg:G('#8b7bff','#3b2ab8'),i:ic.hand,url:'https://lams-motion.vercel.app/'},
+ {n:'Y Store',k:'ys',bg:G('#3a3a3a','#0b0b0b'),i:ic.y,url:'https://y-store-omega.vercel.app/'},
+ {n:'روليت',k:'rl',bg:G('#ff5a4a','#8a0f14'),i:ic.wheel,url:B+'/roulette/'},
+ {n:'TechStore',k:'ts',bg:G('#5ab0ff','#1a4f9c'),i:ic.bag,video:'ts',about:'متجر إلكترونيات: تصنيفات، سلة، وصفحات منتجات.',code:'https://github.com/yousefqawasmi599-sys/TechStore'},
+ {n:'ReplyFlow',k:'rf',bg:G('#ffb36b','#c2551b'),i:ic.flow,about:'منصة ردود ومحادثات متعددة القنوات، وهي الأساس اللي انبنى عليه فهيم.',code:'https://github.com/yousefqawasmi599-sys/replyflow-showcase'},
+ {n:'GitHub',k:'gh',bg:G('#2b2f3a','#0d1016'),i:ic.gh,ext:'https://github.com/yousefqawasmi599-sys'}
+];
+const D=[
+ {n:'عنّي',k:'about',bg:G('#6b7280','#2b2f3a'),i:ic.user,nat:'about'},
+ {n:'اتصال',k:'call',bg:G('#3ee07a','#16a34a'),i:ic.phone,nat:'call'},
+ {n:'Terminal',k:'term',bg:G('#1a1d24','#05060a'),i:ic.term,nat:'term'},
+ {n:'فهيم',k:'faheem2',bg:G('#f3d28a','#b8862f'),i:ic.chat,url:'https://faheem-assistant.vercel.app/'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const tile=(a,j,set)=>`<button class="app" data-set="${set}" data-j="${j}"><span class="ico" style="background:${a.bg}">${a.i}</span><span>${esc(a.n)}</span></button>`;
+document.getElementById('grid').innerHTML=A.map((a,j)=>tile(a,j,'A')).join('');
+document.getElementById('dock').innerHTML=D.map((a,j)=>tile(a,j,'D')).join('');
+document.getElementById('lsout').textContent=A.filter(a=>a.k!=='gh').map(a=>a.n).join('  ');
+/* clock */
+const tick=()=>{const d=new Date();const t=d.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit'});document.getElementById('clock').textContent=t;document.getElementById('t1').textContent=t;document.getElementById('date').textContent=d.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'})};
+tick();setInterval(tick,15000);
+/* wallpaper constellation */
+{let s=7,r=()=>(s=s*16807%2147483647)/2147483647,o='';const P=[];for(let i=0;i<34;i++)P.push([r()*100,r()*200]);P.forEach((p,i)=>{const q=P[(i*7+3)%P.length];if(Math.hypot(p[0]-q[0],p[1]-q[1])<45)o+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#e6b85c" stroke-opacity=".18" stroke-width=".25"/>`;o+=`<circle cx="${p[0]}" cy="${p[1]}" r="${.4+r()*.6}" fill="#f3efe6" fill-opacity="${.25+r()*.5}"/>`});document.getElementById('wsvg').innerHTML=o}
+/* lock: swipe up or tap */
+const lock=document.getElementById('lock');let y0=null;
+const unlock=()=>lock.classList.add('off');
+lock.addEventListener('pointerdown',e=>{y0=e.clientY});
+lock.addEventListener('pointerup',e=>{if(y0===null)return;if(y0-e.clientY>30||Math.abs(y0-e.clientY)<8)unlock();y0=null});
+lock.addEventListener('wheel',unlock,{passive:true});
+document.addEventListener('keydown',e=>{if(!lock.classList.contains('off')&&(e.key==='Enter'||e.key===' '||e.key==='ArrowUp'))unlock();if(e.key==='Escape')closeApp()});
+/* app window */
+const win=document.getElementById('win');
+const V='../faheem/assets/v/';
+function closeApp(){win.classList.remove('on');win.setAttribute('aria-hidden','true');setTimeout(()=>{if(!win.classList.contains('on'))win.innerHTML=''},400)}
+function nativeHTML(k){
+ if(k==='about')return `<div class="native"><h2>يوسف القواسمي</h2><p class="sub">Software Engineer · Cybersecurity (SOC)</p><div class="card"><b>الدراسة</b><span>هندسة برمجيات، جامعة الحسين بن طلال</span></div><div class="card"><b>فهيم</b><span>مؤسس فهيم: موظف استقبال ذكي ومواقع للبزنس، بالأردن والإمارات</span></div><div class="card"><b>بشتغل على</b><div class="chips"><i>Laravel</i><i>PHP</i><i>MySQL</i><i>JavaScript</i><i>Gemini AI</i><i>Cisco</i><i>Azure</i></div></div><div class="card"><b>LinkedIn</b><span><a href="https://www.linkedin.com/in/yousef-alqawasmi" target="_blank" rel="noopener" style="color:var(--acc)">yousef-alqawasmi</a></span></div></div>`;
+ if(k==='call')return `<div class="native"><h2>اتصال</h2><p class="sub">احكيلي عن فكرتك، وبرجعلك بسعر وخطة.</p><a class="call" href="https://wa.me/971504200480" target="_blank" rel="noopener"><span><b>واتساب الإمارات</b><br><em>+971 50 420 0480</em></span><span class="g">${ic.phone}</span></a><a class="call" href="https://wa.me/962787299800" target="_blank" rel="noopener"><span><b>واتساب الأردن</b><br><em>+962 78 729 9800</em></span><span class="g">${ic.phone}</span></a><a class="call" href="mailto:flowapps.support1@gmail.com"><span><b>إيميل</b><br><em>flowapps.support1@gmail.com</em></span></a></div>`;
+ if(k==='term')return `<div class="term" id="tm"><div>Yousef OS 1.0 — type <span class="p">help</span></div><div id="to"></div><div><span class="p">yousef@phone:~$</span> <input id="ti" autocomplete="off" spellcheck="false" aria-label="command"></div></div>`;
+}
+function openApp(a){
+ if(a.ext){window.open(a.ext,'_blank','noopener');return}
+ let h='';
+ if(a.nat)h=nativeHTML(a.nat);
+ else if(a.url)h=`<div class="load" id="ld"><span class="ico" style="background:${a.bg}">${a.i}</span></div><iframe src="${a.url}" title="${esc(a.n)}" allow="camera;autoplay;clipboard-write" loading="eager"></iframe><a class="back" href="${a.url}" target="_blank" rel="noopener">فتح كامل ↗</a>`;
+ else h=`<div class="native"><h2>${esc(a.n)}</h2><p class="sub">${esc(a.about)}</p>${a.video?`<video src="${V+a.video}.mp4" poster="${V+a.video}.jpg" autoplay muted loop playsinline style="width:100%;border-radius:18px;margin-bottom:12px"></video>`:''}${a.code?`<a class="call" href="${a.code}" target="_blank" rel="noopener"><span><b>شوف الكود</b><br><em>GitHub</em></span><span class="g" style="background:#2b2f3a">${ic.gh}</span></a>`:''}</div>`;
+ win.innerHTML=h+'<button class="close" aria-label="رجوع للشاشة الرئيسية"><i></i></button>';
+ win.classList.add('on');win.removeAttribute('aria-hidden');
+ win.querySelector('.close').onclick=closeApp;
+ const f=win.querySelector('iframe');if(f)f.onload=()=>{const l=document.getElementById('ld');if(l)l.classList.add('done')};
+ if(a.nat==='term')termInit();
+}
+document.querySelectorAll('.app').forEach(b=>b.onclick=()=>openApp((b.dataset.set==='A'?A:D)[+b.dataset.j]));
+/* terminal */
+function termInit(){
+ const o=document.getElementById('to'),i=document.getElementById('ti');
+ const out=t=>{const d=document.createElement('div');d.textContent=t;o.appendChild(d);document.getElementById('tm').scrollTop=1e6};
+ const cmds={help:()=>'whoami  projects  skills  contact  open <app>  clear',whoami:()=>'Yousef Al Qawasmi — Software Engineer, SOC trainee, founder of Faheem',projects:()=>A.filter(a=>a.k!=='gh').map(a=>'• '+a.n).join('\n'),skills:()=>'Laravel · PHP · MySQL · JavaScript · Gemini AI · Cisco · Azure',contact:()=>'AE +971 50 420 0480\nJO +962 78 729 9800'};
+ i.focus();
+ i.onkeydown=e=>{if(e.key!=='Enter')return;const v=i.value.trim();i.value='';out('$ '+v);if(!v)return;if(v==='clear'){o.innerHTML='';return}
+  const m=v.match(/^open\s+(.+)/i);if(m){const a=A.find(x=>x.n.toLowerCase()===m[1].toLowerCase()||x.k===m[1].toLowerCase());if(a){closeApp();setTimeout(()=>openApp(a),420);return}out('app not found');return}
+  const f=cmds[v.toLowerCase()];out(f?f():'command not found: '+v+'  (type help)')};
+}
+/* code backdrop */
+{const L=['<span class="c">// yousef.config.js</span>','<span class="k">const</span> yousef = {','  role: <span class="s">"Software Engineer"</span>,','  focus: [<span class="s">"AI"</span>, <span class="s">"Systems"</span>, <span class="s">"Cybersecurity"</span>],','  based: [<span class="s">"Jordan"</span>, <span class="s">"UAE"</span>],','  apps: '+A.length+',','};','','<span class="k">export async function</span> <span class="f">build</span>(idea) {','  <span class="k">const</span> design = <span class="k">await</span> <span class="f">sketch</span>(idea);','  <span class="k">const</span> app = <span class="f">code</span>(design, { mobileFirst: <span class="k">true</span> });','  <span class="k">return</span> <span class="f">ship</span>(app); <span class="c">// live, not a screenshot</span>','}','','<span class="f">route</span>(<span class="s">"/webhooks/instagram"</span>, faheem.reply);','<span class="f">schedule</span>(<span class="s">"reminders"</span>).<span class="f">every</span>(<span class="s">"1h"</span>);','<span class="k">if</span> (msg.at === <span class="s">"03:00"</span>) faheem.<span class="f">answer</span>(msg);',''];
+ let s='';for(let r=0;r<6;r++)s+=L.join('\n')+'\n';document.getElementById('code').innerHTML=s}
+}
+</script>
+</body>
+</html>
