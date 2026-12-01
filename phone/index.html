@@ -3,224 +3,307 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07080c">
+<meta name="theme-color" content="#0a0908">
 <title>Yousef Phone</title>
-<meta name="description" content="تلفون يوسف القواسمي: كل تطبيق فيه موقع حقيقي بنيته.">
+<meta name="description" content="تلفون يوسف القواسمي: كل تطبيق فيه مشروع حقيقي بنيته.">
 <meta property="og:title" content="Yousef Phone · يوسف القواسمي">
-<meta property="og:description" content="افتح التلفون وجرّب كل المواقع والأنظمة اللي بنيتها.">
-<meta property="og:image" content="https://yousefqawasmi599-sys.github.io/og.png">
+<meta property="og:description" content="افتح التلفون وجرّب كل المشاريع اللي بنيتها.">
+<meta property="og:image" content="https://yousefqawasmi599-sys.github.io/phone/me-wall.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Inter:wght@200;400;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a personal device you get to hold
-   IDEA Yousef's own phone: each app on the home screen is a real site he built, opening live
-   PICTURE the phone itself, lock screen first, then the home screen grid
-   COLOUR night ground #07080c, ivory ink, one warm accent #e6b85c (Faheem gold), app icons in their own colours
-   TYPE Inter for the clock and system, IBM Plex Sans Arabic for words, JetBrains Mono for code
-   LAYOUT phone: the page IS the phone, full screen; laptop: phone centred on a live code backdrop with a short intro beside it */
-:root{--bg:#07080c;--ink:#f3efe6;--mute:#9aa0ab;--acc:#e6b85c;color-scheme:dark}
+/* VOICE occasion, refined: a tailored personal device
+   IDEA Yousef's own phone; every app is a real project he built, opening live
+   PICTURE the phone: his portrait as the lock screen, then a home screen with widgets and project apps
+   COLOUR black #0a0908, warm ivory ink, sand #d9c3a0 from his suit, gold #e6b85c for Faheem; icons carry each project's own colour
+   TYPE Inter (clock, system) + IBM Plex Sans Arabic (words) + JetBrains Mono (terminal)
+   LAYOUT phone: the page is the phone, full screen; laptop: phone centred, intro on one side, terminal on the other */
+:root{--bg:#0a0908;--ink:#f4efe6;--mute:#a8a196;--sand:#d9c3a0;--gold:#e6b85c;--glass:rgba(30,28,26,.55);color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow:hidden}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-#code{position:fixed;inset:0;margin:0;padding:24px 4vw;font:13px/1.75 "JetBrains Mono",monospace;color:#2b3140;white-space:pre;overflow:hidden;direction:ltr;text-align:left;pointer-events:none}
-#code .k{color:#4a3f63}#code .s{color:#3c5a45}#code .c{color:#2a2f3a}#code .f{color:#5a4a28}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit}
+.bgfx{position:fixed;inset:0;background:radial-gradient(60% 50% at 50% 40%,#1b1712 0%,var(--bg) 70%)}
 .stage{position:relative;height:100%;display:grid;place-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4vw;padding:24px}
-.side{max-width:360px;justify-self:start}
-.side.l{justify-self:end;text-align:left;direction:ltr}
-.side h1{font:700 clamp(30px,3vw,44px)/1.1 "IBM Plex Sans Arabic",sans-serif;margin:0 0 10px}
-.side p{color:var(--mute);margin:0 0 14px}
-.side .hint{font:13px "JetBrains Mono",monospace;color:var(--acc)}
-.side ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font:14px "JetBrains Mono",monospace;color:var(--mute)}
-.side li b{color:var(--ink);font-weight:600}
-.phone{position:relative;width:min(390px,92vw);height:min(820px,calc(100svh - 48px));aspect-ratio:9/19;border-radius:54px;background:#000;padding:12px;box-shadow:0 0 0 2px #2a2d35,0 0 0 9px #111318,0 40px 90px -20px #000,0 0 120px -30px rgba(230,184,92,.25)}
-.scr{position:relative;width:100%;height:100%;border-radius:43px;overflow:hidden;background:#0b0d14}
-.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:32px;border-radius:20px;background:#000;z-index:60}
-.bar{position:absolute;top:0;inset-inline:0;height:52px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0;font:600 15px Inter,sans-serif;z-index:55;direction:ltr;pointer-events:none}
-.bar i{font-style:normal;letter-spacing:1px;font-size:12px}
-.wall{position:absolute;inset:0;background:radial-gradient(120% 70% at 80% 0%,#3a2a12 0%,transparent 55%),radial-gradient(100% 60% at 0% 100%,#132235 0%,transparent 60%),linear-gradient(#0d1018,#07080c)}
-.wall svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
-/* lock */
-#lock{position:absolute;inset:0;z-index:40;background:radial-gradient(120% 70% at 80% 0%,#4a3414 0%,transparent 55%),radial-gradient(100% 60% at 0% 100%,#132235 0%,transparent 60%),linear-gradient(#0d1018,#07080c);display:flex;flex-direction:column;align-items:center;padding-top:96px;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s;touch-action:none}
-#lock.off{transform:translateY(-100%);opacity:0;pointer-events:none}
-.date{font:500 17px "IBM Plex Sans Arabic",sans-serif;color:#e8e2d6}
-.clock{font:300 92px/1 Inter,sans-serif;letter-spacing:-3px;direction:ltr;margin-top:2px}
-.note{margin-top:auto;margin-bottom:22px;width:86%;padding:14px 16px;border-radius:22px;background:rgba(30,32,40,.62);backdrop-filter:blur(14px);display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:center;text-align:right}
-.note .ic{width:38px;height:38px;border-radius:10px}
-.note b{display:block;font-size:14px}.note span{font-size:13px;color:#cfd3db}
-.swipe{margin-bottom:14px;font-size:14px;color:#d8d3c8;animation:up 2s ease-in-out infinite}
-@keyframes up{50%{transform:translateY(-6px);opacity:.6}}
-.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#f3efe6;z-index:58;opacity:.85}
-/* home */
-#home{position:absolute;inset:0;padding:64px 18px 0;display:flex;flex-direction:column}
-.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:14px;border-radius:24px;background:rgba(28,30,38,.55);backdrop-filter:blur(12px);margin-bottom:22px}
-.who .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 18px Inter,sans-serif;background:linear-gradient(135deg,#e6b85c,#a0742a);color:#1b1306}
-.who b{display:block;font-size:16px}.who span{font-size:13px;color:#c9ccd3}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 10px}
-.app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#eceae4;text-align:center;line-height:1.2}
-.ico{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px -6px #000;transition:transform .15s}
-.app:active .ico{transform:scale(.9)}
-.ico svg{width:30px;height:30px}
-.dots{display:flex;justify-content:center;gap:6px;margin:auto 0 12px}.dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.35}.dots i:first-child{opacity:.9}
-.dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px 12px;border-radius:30px;background:rgba(40,42,52,.45);backdrop-filter:blur(16px);margin-bottom:24px;justify-items:center}
+.side{max-width:340px}
+.side.r{justify-self:end}
+.side.l{justify-self:start;direction:ltr;text-align:left;font:13px/1.9 "JetBrains Mono",monospace;color:var(--mute)}
+.side.l b{color:var(--sand);font-weight:600}
+.side h1{font:700 clamp(30px,2.8vw,42px)/1.15 "IBM Plex Sans Arabic",sans-serif;margin:0 0 12px}
+.side p{color:var(--mute);margin:0 0 10px}
+.side .k{color:var(--sand);font-size:14px}
+.phone{position:relative;width:min(392px,92vw);height:min(830px,calc(100svh - 48px));border-radius:56px;background:#000;padding:11px;box-shadow:0 0 0 1.5px #3a352e,0 0 0 8px #15130f,0 0 0 9.5px #3a352e,0 50px 100px -30px #000,0 0 140px -40px rgba(217,195,160,.35)}
+.scr{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:#0d0c0b;isolation:isolate}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:118px;height:34px;border-radius:20px;background:#000;z-index:80}
+.bar{position:absolute;top:0;inset-inline:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:8px 32px 0;font:600 15px Inter,sans-serif;z-index:75;direction:ltr;pointer-events:none;transition:color .3s}
+.bar svg{height:12px}
+.bar.dark{color:#111}
+.hb{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:136px;height:5px;border-radius:3px;background:var(--ink);z-index:79;opacity:.9;pointer-events:none}
+.wall{position:absolute;inset:0;background:linear-gradient(170deg,#16130f 0%,#0b0a09 55%,#141009 100%)}
+.wall::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 30% at 85% 10%,rgba(217,195,160,.22),transparent 70%),radial-gradient(40% 30% at 10% 90%,rgba(230,184,92,.12),transparent 70%)}
+.wall::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px)}
+#lock{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;transition:transform .6s cubic-bezier(.2,.85,.2,1),opacity .6s;touch-action:none;cursor:grab;background:#000 url(me-wall.jpg) center 30%/cover}
+#lock::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.85) 100%)}
+#lock>*{position:relative}
+#lock.off{transform:translateY(-105%);opacity:.4;pointer-events:none}
+.lk-top{padding-top:62px;text-align:center}
+.date{font:500 16px "IBM Plex Sans Arabic",sans-serif;color:#efe8dc;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.clock{font:200 96px/1 Inter,sans-serif;letter-spacing:-4px;direction:ltr;color:#f6f1e8;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.lk-bot{margin-top:auto;width:100%;padding:0 16px 30px;display:grid;gap:10px}
+.sig{text-align:center;margin-bottom:4px}
+.sig b{display:block;font:700 26px/1.2 "IBM Plex Sans Arabic",sans-serif}
+.sig span{font:500 12px Inter,sans-serif;letter-spacing:.18em;color:var(--sand);direction:ltr;display:block}
+.note{padding:12px 14px;border-radius:22px;background:rgba(28,26,24,.6);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.note .ni{width:38px;height:38px;border-radius:10px;display:grid;place-items:center}
+.note .ni svg{width:20px;height:20px}
+.note b{display:block;font-size:14px}.note span{color:#d6d0c6}.note time{font:12px Inter,sans-serif;color:#bdb6aa;align-self:start}
+.swipe{text-align:center;font-size:13px;color:#e8e1d5;padding-top:6px;animation:up 2.2s ease-in-out infinite}
+@keyframes up{50%{transform:translateY(-5px);opacity:.55}}
+#home{position:absolute;inset:0;padding-top:58px;display:flex;flex-direction:column}
+.pages{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;direction:ltr}
+.pages::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:start;padding:6px 20px 0;direction:rtl;display:flex;flex-direction:column;gap:20px}
+.wgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wg{border-radius:24px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px;height:156px;position:relative;overflow:hidden;text-align:right;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.wg.me{display:flex;flex-direction:column;justify-content:flex-end;background:#000 url(me.jpg) center/cover;padding:12px}
+.wg.me::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.85))}
+.wg.me>*{position:relative}
+.wg.me b{font-size:15px;line-height:1.2}.wg.me span{font:500 11px Inter,sans-serif;color:var(--sand);letter-spacing:.06em;direction:ltr;text-align:right}
+.wg.chat{display:flex;flex-direction:column;gap:6px;font-size:12px}
+.wg.chat .h{display:flex;align-items:center;gap:6px;font-weight:600;font-size:12px;color:var(--gold)}
+.wg.chat .h i{width:8px;height:8px;border-radius:50%;background:#3ee07a;box-shadow:0 0 8px #3ee07a}
+#wchat{display:flex;flex-direction:column;gap:5px}
+.bub{padding:6px 9px;border-radius:12px;max-width:92%;line-height:1.35;opacity:0;transform:translateY(6px);transition:.35s}
+.bub.in{opacity:1;transform:none}
+.bub.u{background:#2a2723;align-self:flex-start}
+.bub.f{background:linear-gradient(135deg,#e6b85c,#b98a35);color:#1b1306;align-self:flex-end}
+.wl{font-size:12px;color:var(--mute);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 8px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#efe9df;text-align:center;line-height:1.2}
+.ico{position:relative;width:62px;height:62px;border-radius:17px;display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 16px -8px rgba(0,0,0,.8);transition:transform .15s}
+.ico::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 45%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.app:active .ico{transform:scale(.88)}
+.ico svg{width:32px;height:32px;position:relative}
+.ico .mono{font:700 22px/1 Inter,sans-serif;letter-spacing:-.02em;position:relative}
+.dots{display:flex;justify-content:center;gap:7px;padding:10px 0;direction:ltr}
+.dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.3;transition:opacity .2s}
+.dots i.on{opacity:.95}
+.dock{margin:0 12px 26px;padding:14px 10px;border-radius:32px;background:rgba(48,44,40,.45);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .dock .app>span:not(.ico){display:none}
-/* app window */
-#win{position:absolute;inset:0;z-index:50;background:#fff;transform:scale(.2);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.9,.25,1),opacity .3s;border-radius:43px;overflow:hidden}
+#win{position:absolute;inset:0;z-index:70;background:#fff;transform:scale(.12);opacity:0;pointer-events:none;transition:transform .42s cubic-bezier(.2,.9,.25,1),opacity .25s;border-radius:46px;overflow:hidden}
 #win.on{transform:none;opacity:1;pointer-events:auto}
 #win iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
-#win .native{position:absolute;inset:0;overflow:auto;padding:64px 20px 40px;background:#0b0d14;color:var(--ink)}
-.close{position:absolute;bottom:0;left:0;right:0;height:34px;z-index:5;display:flex;justify-content:center;align-items:flex-end;padding-bottom:8px}
-.close i{width:134px;height:5px;border-radius:3px;background:#111;opacity:.75;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
-.back{position:absolute;top:52px;inset-inline-start:12px;z-index:6;padding:6px 12px;border-radius:99px;background:rgba(10,10,14,.7);color:#fff;font-size:13px;backdrop-filter:blur(8px)}
-.load{position:absolute;inset:0;display:grid;place-items:center;background:#0b0d14;z-index:3;transition:opacity .3s}
+.load{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;z-index:3;transition:opacity .35s;color:#fff;font-size:15px;font-weight:600}
 .load.done{opacity:0;pointer-events:none}
-.load .ico{width:86px;height:86px;border-radius:22px}
-/* native apps */
-.native h2{font-size:26px;margin:4px 0 4px}.native .sub{color:var(--mute);margin:0 0 18px;font-size:14px}
-.card{background:#151824;border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.load .ico{width:92px;height:92px;border-radius:24px}
+.load .ico svg{width:46px;height:46px}.load .ico .mono{font-size:32px}
+.full{position:absolute;top:56px;inset-inline-start:12px;z-index:6;padding:6px 12px;border-radius:99px;background:rgba(10,10,12,.72);color:#fff;font-size:12px;text-decoration:none;backdrop-filter:blur(8px)}
+.close{position:absolute;bottom:0;left:0;right:0;height:40px;z-index:6;display:flex;justify-content:center;align-items:flex-end;padding-bottom:8px}
+.close i{width:136px;height:5px;border-radius:3px;background:#111;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+.native{position:absolute;inset:0;overflow:auto;padding:66px 18px 48px;background:#0d0c0b;color:var(--ink)}
+.native h2{font-size:28px;line-height:1.15;margin:0 0 4px}
+.native .sub{color:var(--mute);margin:0 0 18px;font-size:14px}
+.card{background:#181614;border-radius:18px;padding:14px 16px;margin-bottom:10px}
 .card b{display:block}.card span{color:var(--mute);font-size:14px}
-.call{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px;border-radius:18px;background:#151824;margin-bottom:10px;text-decoration:none;color:inherit}
-.call em{font-style:normal;direction:ltr;color:var(--mute);font-size:14px}
-.call .g{width:44px;height:44px;border-radius:50%;background:#25d366;display:grid;place-items:center}
-.term{font:13px/1.7 "JetBrains Mono",monospace;direction:ltr;text-align:left;background:#05060a;position:absolute;inset:0;padding:64px 16px 40px;overflow:auto;color:#c8e6c9}
-.term .p{color:var(--acc)}
-#to div{white-space:pre-wrap}
-.term input{background:none;border:0;outline:0;color:#fff;font:inherit;width:70%}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips i{font-style:normal;font-size:12px;padding:5px 10px;border-radius:99px;background:#1c2030;color:#c9ccd3}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 16px;border-radius:18px;background:#181614;margin-bottom:10px;text-decoration:none}
+.row em{font-style:normal;direction:ltr;color:var(--mute);font-size:13px;display:block;text-align:right}
+.row .g{width:44px;height:44px;border-radius:50%;background:#25d366;display:grid;place-items:center;flex:none}
+.row .g svg{width:22px;height:22px}
+.hero-me{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:18px}
+.hero-me img{width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--sand)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips i{font-style:normal;font-size:12px;padding:5px 10px;border-radius:99px;background:#23201c;color:#d7d0c4}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#1d1a17;border-radius:12px;padding:3px;margin-bottom:14px}
+.seg button{padding:8px;border-radius:9px;font-size:14px;color:var(--mute)}
+.seg button.on{background:#2e2a25;color:var(--ink)}
+.plan{border-radius:18px;padding:14px 16px;background:#181614;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+.plan b{font-size:17px}.plan .p{font:700 19px Inter,"IBM Plex Sans Arabic",sans-serif;color:var(--gold);white-space:nowrap}
+.plan span{grid-column:1/-1;color:var(--mute);font-size:13px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.opt{padding:14px 10px;border-radius:16px;background:#181614;text-align:center;font-size:14px;box-shadow:inset 0 0 0 1px #2a2622}
+.opt.on{box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold)}
+.cta{display:block;width:100%;padding:14px;border-radius:16px;background:#25d366;color:#05210f;font-weight:700;text-align:center;text-decoration:none}
+.term{position:absolute;inset:0;padding:66px 14px 48px;overflow:auto;background:#050505;color:#cfe8d0;font:12.5px/1.75 "JetBrains Mono",monospace;direction:ltr;text-align:left}
+.term .p{color:var(--gold)}
+.term div{white-space:pre-wrap}
+.term input{background:none;border:0;outline:0;color:#fff;font:inherit;width:62%}
 @media(max-width:1100px){.side{display:none}.stage{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){body{background:#000}.stage{padding:0}#code{display:none}.phone{width:100vw;height:100svh;border-radius:0;padding:0;box-shadow:none;aspect-ratio:auto}.scr{border-radius:0}.island,.homebar.f{display:none}#win{border-radius:0}.bar{padding-top:env(safe-area-inset-top,6px)}}
+@media(max-width:520px){body{background:#000}.bgfx{display:none}.stage{padding:0}.phone{width:100vw;height:100svh;border-radius:0;padding:0;box-shadow:none}.scr{border-radius:0}.island{display:none}#win{border-radius:0}.bar{padding-top:max(env(safe-area-inset-top,0px),8px)}.hb{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<pre id="code" aria-hidden="true"></pre>
+<div class="bgfx"></div>
 <div class="stage">
- <div class="side">
-  <h1>هاد تلفوني.<br>كل تطبيق فيه شغل حقيقي.</h1>
-  <p>اسحب الشاشة لفوق، وافتح أي تطبيق. المواقع اللي جوّا شغّالة فعلاً، مش صور.</p>
-  <p class="hint">→ swipe up · tap an app</p>
+ <div class="side r">
+  <h1>هاد تلفوني.<br>كل تطبيق فيه مشروع بنيته.</h1>
+  <p>اسحب الشاشة لفوق وافتح أي تطبيق. المواقع اللي جوّا حقيقية وشغّالة، مش صور.</p>
+  <p class="k">يوسف القواسمي · Software Engineer</p>
  </div>
- <div class="phone" id="phone">
+ <div class="phone">
   <div class="scr" id="scr">
-   <div class="wall"><svg viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice" id="wsvg"></svg></div>
+   <div class="wall"></div>
    <div class="island"></div>
-   <div class="bar"><span id="t1">9:41</span><i>●●●● 5G ▮</i></div>
+   <div class="bar" id="bar"><span class="t">9:41</span><svg viewBox="0 0 70 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><text x="22" y="10.5" font-size="10.5" font-family="Inter" font-weight="600">5G</text><rect x="42" y="1" width="23" height="10" rx="3" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="44" y="3" width="16" height="6" rx="1.5"/><rect x="66" y="4" width="2" height="4" rx="1" fill-opacity=".5"/></svg></div>
+
    <div id="home">
-    <div class="who"><div class="av">YQ</div><div><b>يوسف القواسمي</b><span>Software Engineer · Cybersecurity</span></div></div>
-    <div class="grid" id="grid"></div>
-    <div class="dots"><i></i><i></i></div>
+    <div class="pages" id="pages">
+     <div class="page">
+      <div class="wgs">
+       <button class="wg me" data-open="about" aria-label="عنّي"><b>يوسف القواسمي</b><span>SOFTWARE ENGINEER</span></button>
+       <button class="wg chat" data-open="faheem" aria-label="فهيم"><span class="h"><i></i>فهيمة · الآن</span><span id="wchat"></span></button>
+      </div>
+      <div class="grid" id="g1"></div>
+     </div>
+     <div class="page">
+      <p class="wl" style="margin:0">معلومات وتواصل</p>
+      <div class="grid" id="g2"></div>
+     </div>
+    </div>
+    <div class="dots" id="dots"><i class="on"></i><i></i></div>
     <div class="dock" id="dock"></div>
    </div>
+
    <div id="lock">
-    <div class="date" id="date"></div>
-    <div class="clock" id="clock">9:41</div>
-    <div class="note"><div class="ic" style="background:linear-gradient(135deg,#e6b85c,#8a6020)"></div><div><b>فهيمة</b><span>زبون بعتلك رسالة الساعة 3 الفجر… وأنا رديت عليه 😉</span></div></div>
-    <div class="swipe">اسحب لفوق للفتح ⌃</div>
+    <div class="lk-top"><div class="date" id="date"></div><div class="clock t">9:41</div></div>
+    <div class="lk-bot">
+     <div class="sig"><b>يوسف القواسمي</b><span>SOFTWARE ENGINEER · CYBERSECURITY</span></div>
+     <div class="note"><span class="ni" style="background:linear-gradient(135deg,#f3d28a,#b8862f)"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1306" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>فهيمة</b><span>زبون بعتلك الساعة 3 الفجر… وأنا رديت عليه 😉</span></div><time>3:02</time></div>
+     <div class="swipe">اسحب لفوق للفتح</div>
+    </div>
    </div>
+
    <div id="win" aria-hidden="true"></div>
-   <div class="homebar f"></div>
+   <div class="hb"></div>
   </div>
  </div>
  <div class="side l">
-  <ul>
-   <li><b>$ whoami</b></li>
-   <li>yousef_qawasmi</li>
-   <li><b>$ ls ~/apps</b></li>
-   <li id="lsout"></li>
-   <li><b>$ status</b></li>
-   <li>open for work · JO 🇯🇴 · AE 🇦🇪</li>
-  </ul>
+  <div><b>$ whoami</b></div><div>yousef_al_qawasmi</div>
+  <div><b>$ ls ~/projects</b></div><div id="lsout"></div>
+  <div><b>$ status</b></div><div>open for work · JO · AE</div>
  </div>
 </div>
 <script>
 {
-const B='https://yousefqawasmi599-sys.github.io';
-const G=(a,b)=>`linear-gradient(145deg,${a},${b})`;
-const ic={
- chat:'<svg viewBox="0 0 24 24" fill="none" stroke="#1b1306" stroke-width="2.2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>',
- leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19 13 11"/></svg>',
- kid:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>',
- plus:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
- hand:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v6M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 6-6 6-2.5 0-4-1-5.5-3L4 14a1.5 1.5 0 0 1 2.5-1.5L8 14"/></svg>',
- y:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 4l6 8 6-8M12 12v8"/></svg>',
- wheel:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/></svg>',
- bag:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>',
- flow:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/></svg>',
- user:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6 8-6s6.5 1.5 8 6"/></svg>',
- phone:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg>',
- term:'<svg viewBox="0 0 24 24" fill="none" stroke="#7CFC9A" stroke-width="2.4" stroke-linecap="round"><path d="M5 7l5 5-5 5M12 17h7"/></svg>',
- gh:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>'
+const B='https://yousefqawasmi599-sys.github.io', V='../faheem/assets/v/';
+const WA_AE='971508200840', WA_JO='962787299800';
+const G=(a,b)=>`linear-gradient(150deg,${a},${b})`;
+const S=(p,c='#fff',w=2.2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I={
+ faheem:`<span class="mono" style="color:#1b1306;font-family:'IBM Plex Sans Arabic'">ف</span>`,
+ hala:`<span class="mono" style="font-family:Georgia,serif;font-style:italic">HQ</span>`,
+ nas:S('<circle cx="12" cy="8" r="3.5"/><path d="M5.5 20c.8-3.8 3.3-6 6.5-6s5.7 2.2 6.5 6"/>'),
+ cf:S('<path d="M12 5v14M5 12h14"/>','#fff',2.8),
+ lams:S('<path d="M8 13V6a1.5 1.5 0 0 1 3 0v6M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 6-6 6-2.5 0-4-1-5.5-3L4 14a1.5 1.5 0 0 1 2.5-1.6L8 14"/>','#fff',1.9),
+ ys:`<span class="mono" style="font-family:Georgia,serif;font-size:28px">Y</span>`,
+ rl:S('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5v6.5M12 14v6.5M3.5 12H10M14 12h6.5"/>','#fff',1.8),
+ ts:S('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>'),
+ rf:S('<path d="M4 6h11M4 11h16M4 16h8"/><circle cx="19" cy="6" r="2"/>'),
+ about:S('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6 8-6s6.5 1.5 8 6"/>'),
+ call:`<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg>`,
+ term:S('<path d="M5 7l5 5-5 5M12 17h7"/>','#8bf5a6',2.4),
+ price:S('<path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8" cy="8" r="1.5"/>'),
+ order:S('<path d="M12 7v10M7 12h10"/><rect x="3" y="3" width="18" height="18" rx="5"/>','#fff',2),
+ gh:`<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>`,
+ li:`<span class="mono" style="font-size:24px">in</span>`
 };
-const A=[
- {n:'فهيم',k:'faheem',bg:G('#f3d28a','#b8862f'),i:ic.chat,url:'https://faheem-assistant.vercel.app/'},
- {n:'كوتش حلا',k:'hala',bg:G('#f7a8c2','#b5476c'),i:ic.leaf,url:'https://coach-hala.vercel.app/'},
- {n:'نسمات',k:'nas',bg:G('#7cc8ff','#2a6fd6'),i:ic.kid,url:B+'/s/nasamat/'},
- {n:'ClinicFlow',k:'cf',bg:G('#4fd1a5','#127a5c'),i:ic.plus,video:'cf',about:'نظام إدارة عيادات: مواعيد، ملفات مرضى، فواتير، وتذكير على الواتساب.',code:'https://github.com/yousefqawasmi599-sys/clinicflow-showcase'},
- {n:'LAMS',k:'lams',bg:G('#8b7bff','#3b2ab8'),i:ic.hand,url:'https://lams-motion.vercel.app/'},
- {n:'Y Store',k:'ys',bg:G('#3a3a3a','#0b0b0b'),i:ic.y,url:'https://y-store-omega.vercel.app/'},
- {n:'روليت',k:'rl',bg:G('#ff5a4a','#8a0f14'),i:ic.wheel,url:B+'/roulette/'},
- {n:'TechStore',k:'ts',bg:G('#5ab0ff','#1a4f9c'),i:ic.bag,video:'ts',about:'متجر إلكترونيات: تصنيفات، سلة، وصفحات منتجات.',code:'https://github.com/yousefqawasmi599-sys/TechStore'},
- {n:'ReplyFlow',k:'rf',bg:G('#ffb36b','#c2551b'),i:ic.flow,about:'منصة ردود ومحادثات متعددة القنوات، وهي الأساس اللي انبنى عليه فهيم.',code:'https://github.com/yousefqawasmi599-sys/replyflow-showcase'},
- {n:'GitHub',k:'gh',bg:G('#2b2f3a','#0d1016'),i:ic.gh,ext:'https://github.com/yousefqawasmi599-sys'}
-];
-const D=[
- {n:'عنّي',k:'about',bg:G('#6b7280','#2b2f3a'),i:ic.user,nat:'about'},
- {n:'اتصال',k:'call',bg:G('#3ee07a','#16a34a'),i:ic.phone,nat:'call'},
- {n:'Terminal',k:'term',bg:G('#1a1d24','#05060a'),i:ic.term,nat:'term'},
- {n:'فهيم',k:'faheem2',bg:G('#f3d28a','#b8862f'),i:ic.chat,url:'https://faheem-assistant.vercel.app/'}
-];
+const APPS={
+ faheem:{n:'فهيم',bg:G('#f6dc9c','#b8862f'),url:'https://faheem-assistant.vercel.app/'},
+ hala:{n:'كوتش حلا',bg:G('#f6b6cb','#b5476c'),url:'https://coach-hala.vercel.app/'},
+ nas:{n:'نسمات',bg:G('#8fd3ff','#2a6fd6'),url:B+'/s/nasamat/'},
+ cf:{n:'ClinicFlow',bg:G('#5fe0b2','#0f7458'),video:'cf',about:'نظام إدارة عيادات: مواعيد، ملفات مرضى، فواتير، وتذكير على الواتساب.',code:'https://github.com/yousefqawasmi599-sys/clinicflow-showcase'},
+ lams:{n:'لمس LAMS',bg:G('#9a8cff','#3a28b5'),url:'https://lams-motion.vercel.app/'},
+ ys:{n:'Y Store',bg:G('#3d3d3d','#050505'),url:'https://y-store-omega.vercel.app/'},
+ rl:{n:'روليت',bg:G('#ff6a55','#7e0d12'),url:B+'/roulette/'},
+ ts:{n:'TechStore',bg:G('#6cb8ff','#1a4c99'),video:'ts',about:'متجر إلكترونيات: تصنيفات، سلة، وصفحات منتجات.',code:'https://github.com/yousefqawasmi599-sys/TechStore'},
+ rf:{n:'ReplyFlow',bg:G('#ffbf7a','#c2551b'),about:'منصة ردود ومحادثات متعددة القنوات، وهي الأساس اللي انبنى عليه فهيم.',code:'https://github.com/yousefqawasmi599-sys/replyflow-showcase'},
+ about:{n:'عنّي',bg:G('#8b847a','#3a3631'),nat:'about'},
+ call:{n:'اتصال',bg:G('#5af08f','#14a046'),nat:'call'},
+ term:{n:'Terminal',bg:G('#22252b','#050505'),nat:'term'},
+ price:{n:'الباقات',bg:G('#e8d2a8','#9c7b45'),nat:'price'},
+ order:{n:'اطلب مشروع',bg:G('#3ee07a','#0f8a3c'),nat:'order'},
+ gh:{n:'GitHub',bg:G('#30343e','#0d1016'),ext:'https://github.com/yousefqawasmi599-sys'},
+ li:{n:'LinkedIn',bg:G('#2f8fd8','#0a4f8a'),ext:'https://www.linkedin.com/in/yousef-alqawasmi'}
+};
+const P1=['faheem','hala','nas','cf','lams','ys','rl','ts','rf'];
+const P2=['about','price','order','call','gh','li','term'];
+const DOCK=['call','faheem','order','term'];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const tile=(a,j,set)=>`<button class="app" data-set="${set}" data-j="${j}"><span class="ico" style="background:${a.bg}">${a.i}</span><span>${esc(a.n)}</span></button>`;
-document.getElementById('grid').innerHTML=A.map((a,j)=>tile(a,j,'A')).join('');
-document.getElementById('dock').innerHTML=D.map((a,j)=>tile(a,j,'D')).join('');
-document.getElementById('lsout').textContent=A.filter(a=>a.k!=='gh').map(a=>a.n).join('  ');
-/* clock */
-const tick=()=>{const d=new Date();const t=d.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit'});document.getElementById('clock').textContent=t;document.getElementById('t1').textContent=t;document.getElementById('date').textContent=d.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'})};
+const tile=k=>`<button class="app" data-k="${k}"><span class="ico" style="background:${APPS[k].bg}">${I[k]}</span><span>${esc(APPS[k].n)}</span></button>`;
+document.getElementById('g1').innerHTML=P1.map(tile).join('');
+document.getElementById('g2').innerHTML=P2.map(tile).join('');
+document.getElementById('dock').innerHTML=DOCK.map(tile).join('');
+document.getElementById('lsout').textContent=P1.map(k=>APPS[k].n).join('  ');
+
+const tick=()=>{const d=new Date(),t=d.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit'});document.querySelectorAll('.t').forEach(e=>e.textContent=t);document.getElementById('date').textContent=d.toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'})};
 tick();setInterval(tick,15000);
-/* wallpaper constellation */
-{let s=7,r=()=>(s=s*16807%2147483647)/2147483647,o='';const P=[];for(let i=0;i<34;i++)P.push([r()*100,r()*200]);P.forEach((p,i)=>{const q=P[(i*7+3)%P.length];if(Math.hypot(p[0]-q[0],p[1]-q[1])<45)o+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#e6b85c" stroke-opacity=".18" stroke-width=".25"/>`;o+=`<circle cx="${p[0]}" cy="${p[1]}" r="${.4+r()*.6}" fill="#f3efe6" fill-opacity="${.25+r()*.5}"/>`});document.getElementById('wsvg').innerHTML=o}
-/* lock: swipe up or tap */
+
 const lock=document.getElementById('lock');let y0=null;
-const unlock=()=>lock.classList.add('off');
+const unlock=()=>{lock.classList.add('off');startChat()};
 lock.addEventListener('pointerdown',e=>{y0=e.clientY});
-lock.addEventListener('pointerup',e=>{if(y0===null)return;if(y0-e.clientY>30||Math.abs(y0-e.clientY)<8)unlock();y0=null});
+lock.addEventListener('pointerup',e=>{if(y0===null)return;const d=y0-e.clientY;if(d>30||Math.abs(d)<8)unlock();y0=null});
 lock.addEventListener('wheel',unlock,{passive:true});
-document.addEventListener('keydown',e=>{if(!lock.classList.contains('off')&&(e.key==='Enter'||e.key===' '||e.key==='ArrowUp'))unlock();if(e.key==='Escape')closeApp()});
-/* app window */
-const win=document.getElementById('win');
-const V='../faheem/assets/v/';
-function closeApp(){win.classList.remove('on');win.setAttribute('aria-hidden','true');setTimeout(()=>{if(!win.classList.contains('on'))win.innerHTML=''},400)}
+
+const pg=document.getElementById('pages'),dots=[...document.querySelectorAll('#dots i')];
+pg.addEventListener('scroll',()=>{const i=Math.round(Math.abs(pg.scrollLeft)/pg.clientWidth);dots.forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
+document.getElementById('dots').onclick=()=>pg.scrollTo({left:pg.scrollLeft>10?0:pg.clientWidth,behavior:'smooth'});
+
+let chatOn=false;
+function startChat(){if(chatOn)return;chatOn=true;const box=document.getElementById('wchat');
+ const L=[['u','مرحبا، بدي أحجز موعد'],['f','أهلين! أي يوم بناسبك؟'],['u','بكرا العصر'],['f','تم الحجز الساعة 5 ✓']];
+ const run=()=>{box.innerHTML='';L.forEach((l,i)=>setTimeout(()=>{const b=document.createElement('span');b.className='bub '+l[0];b.textContent=l[1];box.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('in')));if(box.children.length>3)box.firstChild.remove()},700+i*1300))};
+ run();setInterval(run,7500)}
+
+const win=document.getElementById('win'),scr=document.getElementById('scr'),bar=document.getElementById('bar');
+function closeApp(){win.classList.remove('on');bar.classList.remove('dark');win.setAttribute('aria-hidden','true');setTimeout(()=>{if(!win.classList.contains('on'))win.innerHTML=''},440)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeApp();if(!lock.classList.contains('off')&&['Enter',' ','ArrowUp'].includes(e.key))unlock()});
+const back='<button class="close" aria-label="رجوع"><i></i></button>';
+const wa=(n,t)=>`https://wa.me/${n}?text=${encodeURIComponent(t)}`;
 function nativeHTML(k){
- if(k==='about')return `<div class="native"><h2>يوسف القواسمي</h2><p class="sub">Software Engineer · Cybersecurity (SOC)</p><div class="card"><b>الدراسة</b><span>هندسة برمجيات، جامعة الحسين بن طلال</span></div><div class="card"><b>فهيم</b><span>مؤسس فهيم: موظف استقبال ذكي ومواقع للبزنس، بالأردن والإمارات</span></div><div class="card"><b>بشتغل على</b><div class="chips"><i>Laravel</i><i>PHP</i><i>MySQL</i><i>JavaScript</i><i>Gemini AI</i><i>Cisco</i><i>Azure</i></div></div><div class="card"><b>LinkedIn</b><span><a href="https://www.linkedin.com/in/yousef-alqawasmi" target="_blank" rel="noopener" style="color:var(--acc)">yousef-alqawasmi</a></span></div></div>`;
- if(k==='call')return `<div class="native"><h2>اتصال</h2><p class="sub">احكيلي عن فكرتك، وبرجعلك بسعر وخطة.</p><a class="call" href="https://wa.me/971508200840" target="_blank" rel="noopener"><span><b>واتساب الإمارات</b><br><em>+971 50 820 0840</em></span><span class="g">${ic.phone}</span></a><a class="call" href="https://wa.me/962787299800" target="_blank" rel="noopener"><span><b>واتساب الأردن</b><br><em>+962 78 729 9800</em></span><span class="g">${ic.phone}</span></a><a class="call" href="mailto:flowapps.support1@gmail.com"><span><b>إيميل</b><br><em>flowapps.support1@gmail.com</em></span></a></div>`;
- if(k==='term')return `<div class="term" id="tm"><div>Yousef OS 1.0 — type <span class="p">help</span></div><div id="to"></div><div><span class="p">yousef@phone:~$</span> <input id="ti" autocomplete="off" spellcheck="false" aria-label="command"></div></div>`;
+ if(k==='about')return `<div class="native"><div class="hero-me"><img src="me.jpg" alt="يوسف القواسمي"><div><h2>يوسف القواسمي</h2><p class="sub" style="margin:0">Software Engineer · Cybersecurity</p></div></div>
+  <div class="card"><b>الدراسة</b><span>هندسة برمجيات، جامعة الحسين بن طلال</span></div>
+  <div class="card"><b>التدريب</b><span>متدرّب SOC بالأمن السيبراني، وتدريب عملي بـ Mostar IT</span></div>
+  <div class="card"><b>فهيم</b><span>مؤسس فهيم: موظف استقبال ذكي، ومواقع وأنظمة للبزنس بالأردن والإمارات</span></div>
+  <div class="card"><b>بشتغل على</b><div class="chips"><i>Laravel</i><i>PHP</i><i>MySQL</i><i>JavaScript</i><i>Gemini AI</i><i>Cisco</i><i>Azure</i></div></div></div>`;
+ if(k==='call')return `<div class="native"><h2>اتصال</h2><p class="sub">احكيلي عن فكرتك، وبرجعلك بخطة وسعر.</p>
+  <a class="row" href="https://wa.me/${WA_AE}" target="_blank" rel="noopener"><span><b>واتساب الإمارات</b><em>+971 50 820 0840</em></span><span class="g">${I.call}</span></a>
+  <a class="row" href="https://wa.me/${WA_JO}" target="_blank" rel="noopener"><span><b>واتساب الأردن</b><em>+962 78 729 9800</em></span><span class="g">${I.call}</span></a>
+  <a class="row" href="mailto:flowapps.support1@gmail.com"><span><b>إيميل</b><em>flowapps.support1@gmail.com</em></span></a>
+  <a class="row" href="https://www.linkedin.com/in/yousef-alqawasmi" target="_blank" rel="noopener"><span><b>LinkedIn</b><em>yousef-alqawasmi</em></span></a></div>`;
+ if(k==='price')return `<div class="native"><h2>باقات فهيم</h2><p class="sub">موظف استقبال ذكي مع لوحة تحكم. بتلغي وقت ما بدك.</p>
+  <div class="seg" id="seg"><button class="on" data-c="ae">🇦🇪 الإمارات</button><button data-c="jo">🇯🇴 الأردن</button></div><div id="plans"></div>
+  <p class="sub" style="margin-top:6px">المواقع والأنظمة والتطبيقات سعرها حسب المشروع.</p></div>`;
+ if(k==='order')return `<div class="native"><h2>اطلب مشروع</h2><p class="sub">اختار شو بدك، وبتنبعت رسالتك جاهزة على الواتساب.</p>
+  <div class="opts" id="opts"><button class="opt on">موظف استقبال ذكي</button><button class="opt">موقع إلكتروني</button><button class="opt">متجر إلكتروني</button><button class="opt">نظام إدارة</button><button class="opt">شاشة لمس تفاعلية</button><button class="opt">تطبيق</button></div>
+  <a class="cta" id="send" target="_blank" rel="noopener">ابعت على الواتساب</a></div>`;
+ if(k==='term')return `<div class="term" id="tm"><div>Yousef OS · type <span class="p">help</span></div><div id="to"></div><div><span class="p">yousef@phone:~$</span> <input id="ti" autocomplete="off" spellcheck="false" aria-label="command"></div></div>`;
 }
-function openApp(a){
+function wire(k){
+ if(k==='price'){const D={ae:[['أساسي','180 درهم','واتساب + لوحة المحادثات والحجوزات'],['متقدّم','340 درهم','+ إنستغرام، تذكير، وقائمة العملاء'],['فخم','520 درهم','+ فيسبوك، تقارير، وأولوية بالدعم']],jo:[['أساسي','35 دينار','واتساب + لوحة المحادثات والحجوزات'],['متقدّم','65 دينار','+ إنستغرام، تذكير، وقائمة الزباين'],['فخم','100 دينار','+ فيسبوك، تقارير، وأولوية بالدعم']]};
+  const r=c=>{document.getElementById('plans').innerHTML=D[c].map(p=>`<div class="plan"><b>${p[0]}</b><span class="p">${p[1]}</span><span>${p[2]} · شهرياً</span></div>`).join('')};r('ae');
+  document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));r(b.dataset.c)})}
+ if(k==='order'){const s=document.getElementById('send');const set=t=>{s.href=wa(WA_AE,'مرحبا يوسف، بدي '+t)};set('موظف استقبال ذكي');
+  document.querySelectorAll('#opts .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#opts .opt').forEach(x=>x.classList.toggle('on',x===b));set(b.textContent)})}
+ if(k==='term'){const o=document.getElementById('to'),i=document.getElementById('ti'),out=t=>{const d=document.createElement('div');d.textContent=t;o.appendChild(d);document.getElementById('tm').scrollTop=1e6};
+  const C={help:()=>'whoami  projects  skills  contact  open <app>  clear',whoami:()=>'Yousef Al Qawasmi — Software Engineer, SOC trainee, founder of Faheem',projects:()=>P1.map(k=>'• '+APPS[k].n).join('\n'),skills:()=>'Laravel · PHP · MySQL · JavaScript · Gemini AI · Cisco · Azure',contact:()=>'AE +971 50 820 0840\nJO +962 78 729 9800'};
+  i.focus();i.onkeydown=e=>{if(e.key!=='Enter')return;const v=i.value.trim();i.value='';out('$ '+v);if(!v)return;if(v==='clear'){o.innerHTML='';return}
+   const m=v.match(/^open\s+(.+)/i);if(m){const q=m[1].toLowerCase();const key=Object.keys(APPS).find(x=>x===q||APPS[x].n.toLowerCase().includes(q));if(key){closeApp();setTimeout(()=>openApp(key),460);return}out('app not found');return}
+   const f=C[v.toLowerCase()];out(f?f():'command not found: '+v+'  (type help)')}}
+}
+function openApp(k,from){
+ const a=APPS[k];if(!a)return;
  if(a.ext){window.open(a.ext,'_blank','noopener');return}
- let h='';
+ if(from){const r=from.getBoundingClientRect(),s=scr.getBoundingClientRect();win.style.transformOrigin=`${r.left+r.width/2-s.left}px ${r.top+r.height/2-s.top}px`}
+ let h;
  if(a.nat)h=nativeHTML(a.nat);
- else if(a.url)h=`<div class="load" id="ld"><span class="ico" style="background:${a.bg}">${a.i}</span></div><iframe src="${a.url}" title="${esc(a.n)}" allow="camera;autoplay;clipboard-write" loading="eager"></iframe><a class="back" href="${a.url}" target="_blank" rel="noopener">فتح كامل ↗</a>`;
- else h=`<div class="native"><h2>${esc(a.n)}</h2><p class="sub">${esc(a.about)}</p>${a.video?`<video src="${V+a.video}.mp4" poster="${V+a.video}.jpg" autoplay muted loop playsinline style="width:100%;border-radius:18px;margin-bottom:12px"></video>`:''}${a.code?`<a class="call" href="${a.code}" target="_blank" rel="noopener"><span><b>شوف الكود</b><br><em>GitHub</em></span><span class="g" style="background:#2b2f3a">${ic.gh}</span></a>`:''}</div>`;
- win.innerHTML=h+'<button class="close" aria-label="رجوع للشاشة الرئيسية"><i></i></button>';
- win.classList.add('on');win.removeAttribute('aria-hidden');
+ else if(a.url){h=`<div class="load" id="ld" style="background:${a.bg}"><span class="ico" style="background:rgba(0,0,0,.15)">${I[k]}</span><span>${esc(a.n)}</span></div><iframe src="${a.url}" title="${esc(a.n)}" allow="camera;autoplay;clipboard-write"></iframe><a class="full" href="${a.url}" target="_blank" rel="noopener">فتح كامل ↗</a>`;bar.classList.add('dark')}
+ else h=`<div class="native"><h2>${esc(a.n)}</h2><p class="sub">${esc(a.about)}</p>${a.video?`<video src="${V+a.video}.mp4" poster="${V+a.video}.jpg" autoplay muted loop playsinline style="width:100%;border-radius:18px;margin-bottom:12px"></video>`:''}<a class="row" href="${a.code}" target="_blank" rel="noopener"><span><b>شوف الكود</b><em>GitHub</em></span><span class="g" style="background:#30343e">${I.gh}</span></a></div>`;
+ win.innerHTML=h+back;win.classList.add('on');win.removeAttribute('aria-hidden');
  win.querySelector('.close').onclick=closeApp;
- const f=win.querySelector('iframe');if(f)f.onload=()=>{const l=document.getElementById('ld');if(l)l.classList.add('done')};
- if(a.nat==='term')termInit();
+ const f=win.querySelector('iframe');if(f)f.onload=()=>setTimeout(()=>{const l=document.getElementById('ld');if(l)l.classList.add('done')},350);
+ if(a.nat)wire(a.nat);
 }
-document.querySelectorAll('.app').forEach(b=>b.onclick=()=>openApp((b.dataset.set==='A'?A:D)[+b.dataset.j]));
-/* terminal */
-function termInit(){
- const o=document.getElementById('to'),i=document.getElementById('ti');
- const out=t=>{const d=document.createElement('div');d.textContent=t;o.appendChild(d);document.getElementById('tm').scrollTop=1e6};
- const cmds={help:()=>'whoami  projects  skills  contact  open <app>  clear',whoami:()=>'Yousef Al Qawasmi — Software Engineer, SOC trainee, founder of Faheem',projects:()=>A.filter(a=>a.k!=='gh').map(a=>'• '+a.n).join('\n'),skills:()=>'Laravel · PHP · MySQL · JavaScript · Gemini AI · Cisco · Azure',contact:()=>'AE +971 50 820 0840\nJO +962 78 729 9800'};
- i.focus();
- i.onkeydown=e=>{if(e.key!=='Enter')return;const v=i.value.trim();i.value='';out('$ '+v);if(!v)return;if(v==='clear'){o.innerHTML='';return}
-  const m=v.match(/^open\s+(.+)/i);if(m){const a=A.find(x=>x.n.toLowerCase()===m[1].toLowerCase()||x.k===m[1].toLowerCase());if(a){closeApp();setTimeout(()=>openApp(a),420);return}out('app not found');return}
-  const f=cmds[v.toLowerCase()];out(f?f():'command not found: '+v+'  (type help)')};
-}
-/* code backdrop */
-{const L=['<span class="c">// yousef.config.js</span>','<span class="k">const</span> yousef = {','  role: <span class="s">"Software Engineer"</span>,','  focus: [<span class="s">"AI"</span>, <span class="s">"Systems"</span>, <span class="s">"Cybersecurity"</span>],','  based: [<span class="s">"Jordan"</span>, <span class="s">"UAE"</span>],','  apps: '+A.length+',','};','','<span class="k">export async function</span> <span class="f">build</span>(idea) {','  <span class="k">const</span> design = <span class="k">await</span> <span class="f">sketch</span>(idea);','  <span class="k">const</span> app = <span class="f">code</span>(design, { mobileFirst: <span class="k">true</span> });','  <span class="k">return</span> <span class="f">ship</span>(app); <span class="c">// live, not a screenshot</span>','}','','<span class="f">route</span>(<span class="s">"/webhooks/instagram"</span>, faheem.reply);','<span class="f">schedule</span>(<span class="s">"reminders"</span>).<span class="f">every</span>(<span class="s">"1h"</span>);','<span class="k">if</span> (msg.at === <span class="s">"03:00"</span>) faheem.<span class="f">answer</span>(msg);',''];
- let s='';for(let r=0;r<6;r++)s+=L.join('\n')+'\n';document.getElementById('code').innerHTML=s}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-open]');if(!b||!b.closest('#home'))return;openApp(b.dataset.k||b.dataset.open,b.querySelector('.ico')||b)});
 }
 </script>
 </body>
